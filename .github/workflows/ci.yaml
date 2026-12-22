@@ -45,8 +45,8 @@ jobs:
       - name: Build and Push Docker Image
         run: |
           IMAGE_TAG=${GITHUB_SHA::7}
-          docker build -t snehajana24/go-web-app:v2 .
-          docker push snehajana24/go-web-app:v2
+          docker build -t snehajana24/go-web-app:$IMAGE_TAG .
+          docker push snehajana24/go-web-app:$IMAGE_TAG
   update-helm-chart:
     runs-on: ubuntu-latest
     steps:
